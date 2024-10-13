@@ -623,5 +623,5 @@ Create a Pull Request
 
 Navigate to the original repository and click on "Compare & pull request" to submit your changes for review.
 
-License
+License:
 This project is licensed under the MIT License.
