@@ -31,14 +31,15 @@ To integrate CreamSocket-Client into your project, follow these steps:
 Install via NPM
 
 
-Copier le code
+
 ```bash
 npm install creamsocket-client
 ```
+
 Import the Client Class
 
 
-Copier le code
+
 ```javascript
 import { CreamSocketClient } from 'creamsocket-client';
 ```
@@ -47,13 +48,11 @@ Follow this guide to set up and run a CreamSocketClient.
 
 1. Import the Client Class
 
-Copier le code
 ```javascript
 import { CreamSocketClient } from 'creamsocket-client';
 ```
 2. Initialize the Client
 
-Copier le code
 ```javascript
 const client = new CreamSocketClient({
   host: 'localhost',
@@ -64,7 +63,6 @@ const client = new CreamSocketClient({
 ```
 3. Set Up Event Listeners
 
-Copier le code
 ```javascript
 client.on('open', () => {
   console.log('Connected to the server.');
@@ -94,7 +92,6 @@ client.on('error', (err) => {
 ```
 4. Connect to the Server
 
-Copier le code
 ```javascript
 client.connect();
 ```
@@ -117,7 +114,6 @@ protocols (string | string[], optional): Optional WebSocket subprotocols. Can be
 Example:
 
 
-Copier le code
 ```javascript
 const client = new CreamSocketClient({
   host: 'localhost',
@@ -134,7 +130,6 @@ Initiates a connection to the WebSocket server.
 
 Example:
 
-Copier le code
 ```javascript
 client.connect();
 ```
@@ -143,7 +138,6 @@ Disconnects from the WebSocket server gracefully by sending a Close frame and te
 
 Example:
 
-Copier le code
 ```javascript
 client.disconnect();
 ```
@@ -155,7 +149,6 @@ message (string): The message to send.
 Example:
 
 
-Copier le code
 ```javascript
 client.sendMessage('Hello, Server!');
 ```
@@ -166,7 +159,6 @@ Parameters:
 notification (string): The notification to send.
 Example:
 
-Copier le code
 ```javascript
 client.sendNotification('Client has joined the chat.');
 ```
@@ -177,7 +169,6 @@ Parameters:
 payload (string, optional): Optional payload for the Ping frame.
 Example:
 
-Copier le code
 ```javascript
 client.ping('Are you still there?');
 ```
@@ -188,7 +179,6 @@ Parameters:
 payload (string, optional): Optional payload for the Pong frame.
 Example:
 
-Copier le code
 ```javascript
 client.pong('Pong payload');
 ```
@@ -198,13 +188,11 @@ Emitted when the connection to the server is successfully established.
 
 Listener Signature:
 
-Copier le code
 ```javascript
 () => void
 ```
 Example:
 
-Copier le code
 ```javascript
 client.on('open', () => {
   console.log('Connection established.');
@@ -217,13 +205,11 @@ Parameters:
 message (string): The received message.
 Listener Signature:
 
-Copier le code
 ```javascript
 (message: string) => void
 ```
 Example:
 
-Copier le code
 ```javascript
 client.on('message', (message) => {
   console.log(`Message from server: ${message}`);
@@ -236,13 +222,11 @@ Parameters:
 notification (string): The received notification.
 Listener Signature:
 
-Copier le code
 ```javascript
 (notification: string) => void
 ```
 Example:
 
-Copier le code
 ```javascript
 client.on('notification', (notification) => {
   console.log(`Notification from server: ${notification}`);
@@ -253,13 +237,11 @@ Emitted when the connection is closed by the server.
 
 Listener Signature:
 
-Copier le code
 ```javascript
 () => void
 ```
 Example:
 
-Copier le code
 ```javascript
 client.on('close', () => {
   console.log('Disconnected from server.');
@@ -272,13 +254,11 @@ Parameters:
 error (Error): The encountered error.
 Listener Signature:
 
-Copier le code
 ```javascript
 (error: Error) => void
 ```
 Example:
 
-Copier le code
 ```javascript
 client.on('error', (error) => {
   console.error('Connection error:', error);
@@ -287,7 +267,6 @@ client.on('error', (error) => {
 Examples
 Basic Client Setup
 
-Copier le code
 ```javascript
 // client.js
 
@@ -331,7 +310,6 @@ client.connect();
 ```
 Running the Client:
 
-Copier le code
 ```bash
 node client.js
 ```
@@ -339,7 +317,6 @@ Handling Notifications
 Notifications allow the client to receive important updates or alerts from the server.
 
 
-Copier le code
 ```javascript
 // client.js
 
@@ -369,7 +346,6 @@ client.connect();
 ```
 Server-Side Handling:
 
-Copier le code
 ```javascript
 // server.js
 
@@ -404,7 +380,6 @@ Received notification from server: Notification received.
 ```
 Server Console:
 
-Copier le code
 ```bash
 Server is listening on port 8080
 Client connected.
@@ -420,7 +395,6 @@ Ping Frames: Sent periodically from the client to the server to check if the con
 Pong Frames: Sent in response to Ping frames to acknowledge the connection.
 Server-Side Handling:
 
-Copier le code
 ```javascript
 // server.js
 
@@ -453,7 +427,6 @@ server.start();
 ```
 Client-Side Handling:
 
-Copier le code
 ```javascript
 // client.js
 
@@ -500,7 +473,6 @@ Solution:
 
 Install Type Definitions for Node.js:
 
-Copier le code
 ```bash
 npm install --save-dev @types/node
 ```
@@ -534,7 +506,6 @@ Use Arrow Functions:
 Arrow functions inherit the this context from their enclosing scope.
 
 
-Copier le code
 ```javascript
 this.socket.on('data', (data) => this._handleData(data));
 ```
@@ -542,7 +513,6 @@ Bind Context:
 
 Alternatively, bind the method to the class instance.
 
-Copier le code
 ```javascript
 this.socket.on('data', this._handleData.bind(this));
 ```
@@ -574,7 +544,6 @@ Check Event Listeners:
 
 Confirm that event listeners for 'notification' are correctly set up on both ends.
 
-Copier le code
 ```javascript
 // Server
 server.on('notification', (socket, notification) => { /* ... */ });
@@ -595,7 +564,6 @@ Click the "Fork" button at the top-right corner of the repository page to create
 
 Clone Your Fork
 
-Copier le code
 ```bash
 git clone https://github.com/eliassn/creamsocket-client.git
 ```
@@ -609,13 +577,11 @@ git checkout -b feature/your-feature-name
 ```
 Make Changes and Commit
 
-Copier le code
 ```bash
 git commit -m "Add your descriptive commit message"
 ```
 Push to Your Fork
 
-Copier le code
 ```bash
 git push origin feature/your-feature-name
 ```
