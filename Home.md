@@ -597,7 +597,7 @@ Clone Your Fork
 
 Copier le code
 ```bash
-git clone https://github.com/eliassn/cream-socket-client.git
+git clone https://github.com/eliassn/creamsocket-client.git
 ```
 ```bash
 cd cream-socket-client
