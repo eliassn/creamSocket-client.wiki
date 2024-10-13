@@ -1,4 +1,3 @@
-#CreamSocket-Client
 CreamSocket-Client is a custom WebSocket client implementation built from scratch using Node.js. It provides functionalities for connecting to WebSocket servers, sending messages and notifications, handling heartbeats, and managing various WebSocket events.
 
 Table of Contents
