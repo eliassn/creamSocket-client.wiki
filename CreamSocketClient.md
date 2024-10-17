@@ -68,10 +68,10 @@ client.on('open', () => {
   console.log('Connected to the server.');
 
   // Send a message to the server
-  client.sendMessage('Hello, Server!');
+  client.sendMessage({ type: 'chat', content: 'Hello, Server!' });
 
   // Send a notification to the server
-  client.sendNotification('Client has joined the chat.');
+  client.sendNotification({ type: 'alert', message: 'Client has joined chat' });
 });
 
 client.on('message', (msg) => {
@@ -141,7 +141,7 @@ Example:
 ```javascript
 client.disconnect();
 ```
-sendMessage(message: string): void
+client.sendMessage({ type: 'chat', content: 'Hello, Server!' }): void
 Sends a text message to the server.
 
 Parameters:
@@ -150,9 +150,9 @@ Example:
 
 
 ```javascript
-client.sendMessage('Hello, Server!');
+client.sendMessage({ type: 'chat', content: 'Hello, Server!' });
 ```
-sendNotification(notification: string): void
+sendNotification(notification: string|object): void
 Sends a notification to the server.
 
 Parameters:
@@ -160,7 +160,7 @@ notification (string): The notification to send.
 Example:
 
 ```javascript
-client.sendNotification('Client has joined the chat.');
+client.sendNotification({ type: 'alert', message: 'Client has joined chat' });
 ```
 ping(payload?: string): void
 Sends a Ping frame to the server to keep the connection alive.
@@ -283,14 +283,14 @@ client.on('open', () => {
   console.log('Connected to server.');
 
   // Send a message to the server
-  client.sendMessage('Hello, Server!');
+  client.sendMessage({ type: 'chat', content: 'Hello, Server!' });
 
   // Send a notification to the server
-  client.sendNotification('Client has joined the chat.');
+  client.sendNotification({ type: 'alert', message: 'Client has joined chat' });
 });
 
 client.on('message', (msg) => {
-  console.log('Received message from server:', msg);
+  console.log('Received message from server:', msg.content);
 });
 
 client.on('notification', (notification) => {
@@ -332,14 +332,14 @@ client.on('open', () => {
   console.log('Connected to server.');
 
   // Send a notification to the server
-  client.sendNotification('Client is ready.');
+  client.sendNotification({ type: 'alert', message: 'This is a test notification!' });
 });
 
 client.on('notification', (notification) => {
-  console.log('Received notification from server:', notification);
+  console.log('Received notification from server:', notification.message);
   
   // Respond with a notification
-  client.sendNotification('Acknowledged the notification.');
+  client.sendNotification({ type: 'alert', message: 'This is a test notification!' });
 });
 
 client.connect();
@@ -363,7 +363,7 @@ server.on('connection', (socket) => {
   socket.on('notification', (notification) => {
     console.log('Received notification from client:', notification);
     // Respond with a notification
-    server.sendNotification(socket, 'Notification received.');
+   client.sendNotification({ type: 'alert', message: 'notification received' });
   });
 });
 
